@@ -18,6 +18,7 @@ import { format, parseISO } from "date-fns";
 import Swal from "sweetalert2";
 import NoPayService from "@services/Nopayservice";
 import DatePickerInput from "@components/DatePickerInput";
+import { escapeHtml } from "../../utils/escapeHtml";
 
 const NoPayManagement = () => {
   const [month, setMonth] = useState("");
@@ -551,15 +552,15 @@ const NoPayManagement = () => {
         <body>
           <div class="report-header">
             <h1>No Pay Days Report</h1>
-            <p>Generated on: ${currentDate}</p>
+            <p>Generated on: ${escapeHtml(currentDate)}</p>
           </div>
 
           <div class="report-meta">
-            ${selectedDate ? `<strong>Date:</strong> ${selectedDate} | ` : ""}
-            ${month ? `<strong>Month:</strong> ${month} ${year} | ` : ""}
-            ${selectedCompany ? `<strong>Company ID:</strong> ${selectedCompany} | ` : ""}
-            ${searchTerm ? `<strong>Search:</strong> ${searchTerm} | ` : ""}
-            <strong>Total Records:</strong> ${noPayRecords.length}
+            ${selectedDate ? `<strong>Date:</strong> ${escapeHtml(selectedDate)} | ` : ""}
+            ${month ? `<strong>Month:</strong> ${escapeHtml(month)} ${escapeHtml(year)} | ` : ""}
+            ${selectedCompany ? `<strong>Company ID:</strong> ${escapeHtml(selectedCompany)} | ` : ""}
+            ${searchTerm ? `<strong>Search:</strong> ${escapeHtml(searchTerm)} | ` : ""}
+            <strong>Total Records:</strong> ${escapeHtml(noPayRecords.length)}
           </div>
 
           <table>
@@ -577,19 +578,19 @@ const NoPayManagement = () => {
               ${noPayRecords.map((record) => `
                 <tr>
                   <td>
-                    ${format(parseISO(record.date), "MMM dd, yyyy")}
+                    ${escapeHtml(format(parseISO(record.date), "MMM dd, yyyy"))}
                     <br/>
-                    <small>${record.type !== 'FULL_DAY' && record.start_time ? `${record.start_time} - ${record.end_time}` : ""}</small>
+                    <small>${record.type !== "FULL_DAY" && record.start_time ? `${escapeHtml(record.start_time)} - ${escapeHtml(record.end_time)}` : ""}</small>
                   </td>
-                  <td>${record.employee?.attendance_employee_no || "N/A"}</td>
-                  <td>${record.employee?.full_name || "N/A"}</td>
-                  <td>${formatNoPayDisplay(record)}</td>
+                  <td>${escapeHtml(record.employee?.attendance_employee_no || "N/A")}</td>
+                  <td>${escapeHtml(record.employee?.full_name || "N/A")}</td>
+                  <td>${escapeHtml(formatNoPayDisplay(record))}</td>
                   <td>
-                    <strong>${record.type === 'LATE_IN' ? 'Late In' : record.type === 'EARLY_OUT' ? 'Early Out' : 'Full Day'}</strong>
+                    <strong>${record.type === "LATE_IN" ? "Late In" : record.type === "EARLY_OUT" ? "Early Out" : "Full Day"}</strong>
                     <br/>
-                    ${record.description || ""}
+                    ${escapeHtml(record.description || "")}
                   </td>
-                  <td>${record.status || ""}</td>
+                  <td>${escapeHtml(record.status || "")}</td>
                 </tr>
               `).join("")}
             </tbody>
